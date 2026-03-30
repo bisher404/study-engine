@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>System Verification | StudyEngine</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --brand-blue: #00a2ff; --bg-dark: #0f172a; --card-bg: #1e293b; }
+    body { font-family: 'Montserrat', sans-serif; background: var(--bg-dark); color: white; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; }
+    .auth-card { background: var(--card-bg); padding: 40px; border-radius: 28px; border: 1px solid rgba(255,255,255,0.1); text-align: center; width: 100%; max-width: 380px; box-shadow: 0 20px 50px rgba(0,0,0,0.5); }
+    .logo-glow { height: 60px; margin-bottom: 20px; filter: drop-shadow(0 0 10px var(--brand-blue)) invert(1); }
+    input { width: 100%; padding: 14px; margin: 20px 0; border-radius: 12px; border: 1px solid #334155; background: #0f172a; color: white; text-align: center; font-size: 1.1rem; outline: none; }
+    input:focus { border-color: var(--brand-blue); }
+    .verify-btn { width: 100%; padding: 16px; background: var(--brand-blue); border: none; border-radius: 12px; color: white; font-weight: 700; cursor: pointer; text-transform: uppercase; letter-spacing: 1px; }
+    .cancel-link { display: block; margin-top: 20px; color: #64748b; text-decoration: none; font-size: 0.85rem; font-weight: 700; }
+  </style>
+</head>
+<body>
+
+<div class="auth-card">
+  <img src="admin.svg" class="logo-glow">
+  <h2 style="margin:0;">Verify Identity</h2>
+  <p style="font-size: 0.8rem; color: #94a3b8; margin-top: 10px;">Elevated privileges required for Master Control</p>
+  
+  <input type="password" id="gatePass" placeholder="Enter Admin Password" autofocus onkeypress="if(event.key==='Enter') verify()">
+  
+  <button class="verify-btn" onclick="verify()">Unlock Admin Panel</button>
+  <a href="tools.html" class="cancel-link">Return to Dashboard</a>
+</div>
+
+<script>
+  // Clean start: Remove any existing admin session
+  sessionStorage.removeItem('studyEngine_adminSession');
+
+  const user = localStorage.getItem('studyEngine_activeUser');
+  const admins = JSON.parse(localStorage.getItem('studyEngine_admins') || '[]');
+
+  // Initial Check: Are they even an admin?
+  if (user !== "Bisher404" && !admins.includes(user)) {
+    window.location.href = "tools.html";
+  }
+
+  function verify() {
+    const entered = document.getElementById('gatePass').value;
+    const actual = localStorage.getItem(`pw_${user}`);
+
+    if (entered === actual && entered !== "") {
+      // Create a temporary session token (expires when tab closes)
+      sessionStorage.setItem('studyEngine_adminSession', 'active_' + Date.now());
+      window.location.href = "admin-panel.html";
+    } else {
+      alert("Access Denied: Invalid Credentials.");
+      window.location.href = "tools.html";
+    }
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Access | StudyEngine</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root { 
+      --brand-blue: #00d2ff; 
+      --deep-navy: #000a14;
+      --electric-blue: #0072ff;
+      --danger: #ff4b2b; 
+      --accent-grad: linear-gradient(135deg, #000810 0%, #001226 50%, #001a33 100%);
+      --glass-bg: rgba(255, 255, 255, 0.02); 
+      --glass-border: rgba(0, 210, 255, 0.1);
+      --hover-glow: rgba(0, 210, 255, 0.2);
+    }
+
+    /* Prevents white background on overscroll */
+    html { background-color: var(--deep-navy); }
+
+    body { 
+      font-family: 'Montserrat', sans-serif; 
+      margin: 0; 
+      background: fixed var(--accent-grad);
+      color: white; 
+      display: flex; 
+      justify-content: center; 
+      align-items: center; 
+      min-height: 100vh; 
+      padding: 20px; 
+      box-sizing: border-box;
+      overflow-x: hidden;
+    }
+
+    /* Signature Blue Glows */
+    body::before {
+      content: ""; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      background: 
+        radial-gradient(circle at 15% 15%, rgba(0, 210, 255, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 85% 85%, rgba(0, 114, 255, 0.08) 0%, transparent 40%);
+      z-index: -1;
+    }
+
+    .login-card { 
+      background: var(--glass-bg); 
+      padding: 3rem 2.5rem; 
+      border-radius: 32px; 
+      width: 100%; 
+      max-width: 420px; 
+      border: 1px solid var(--glass-border); 
+      text-align: center; 
+      backdrop-filter: blur(25px); 
+      -webkit-backdrop-filter: blur(25px);
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5); 
+      box-sizing: border-box;
+      transition: transform 0.3s ease, border-color 0.3s;
+    }
+
+    /* SHAKE ANIMATION FOR ERRORS */
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-10px); }
+      75% { transform: translateX(10px); }
+    }
+    .shake { animation: shake 0.4s ease-in-out; border-color: var(--danger) !important; }
+
+    h2 { 
+      margin-bottom: 2rem; 
+      font-size: 2rem; 
+      font-weight: 700; 
+      background: linear-gradient(to right, #fff, var(--brand-blue)); 
+      -webkit-background-clip: text; 
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 20px rgba(0, 210, 255, 0.2);
+    }
+
+    .input-group { position: relative; width: 100%; margin-bottom: 1.2rem; text-align: left; }
+    
+    input { 
+      width: 100%; 
+      padding: 1rem; 
+      border-radius: 14px; 
+      border: 1px solid var(--glass-border); 
+      background: rgba(0, 0, 0, 0.4); 
+      color: white; 
+      box-sizing: border-box; 
+      outline: none; 
+      transition: 0.3s; 
+      font-family: inherit; 
+    }
+    
+    input:focus { 
+      border-color: var(--brand-blue); 
+      box-shadow: 0 0 15px var(--hover-glow);
+      background: rgba(0, 0, 0, 0.6);
+    }
+    
+    .toggle-pw { 
+      position: absolute; right: 1rem; top: 50%; transform: translateY(-50%); 
+      cursor: pointer; color: var(--brand-blue); font-size: 0.65rem; 
+      font-weight: 800; user-select: none; letter-spacing: 1px;
+    }
+
+    .legal-box { 
+      font-size: 0.7rem; 
+      color: rgba(255, 255, 255, 0.5); 
+      text-align: left; 
+      margin-bottom: 1rem; 
+      max-height: 70px; 
+      overflow-y: auto; 
+      padding: 1rem; 
+      background: rgba(0, 0, 0, 0.3); 
+      border-radius: 12px; 
+      line-height: 1.5; 
+      border: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .checkbox-row { 
+      display: flex; align-items: center; gap: 10px; margin-bottom: 2rem; 
+      font-size: 0.8rem; color: rgba(255, 255, 255, 0.6); 
+      cursor: pointer; justify-content: center; 
+    }
+
+    .btn-action { 
+      width: 100%; 
+      padding: 1rem; 
+      background: rgba(0, 210, 255, 0.1); 
+      border: 1px solid var(--brand-blue); 
+      border-radius: 14px; 
+      color: var(--brand-blue); 
+      font-weight: 700; 
+      cursor: pointer; 
+      text-transform: uppercase; 
+      letter-spacing: 2px; 
+      transition: 0.3s;
+    }
+
+    .btn-action:hover:not(:disabled) { 
+      background: var(--brand-blue); 
+      color: #000; 
+      box-shadow: 0 0 20px var(--hover-glow);
+    }
+
+    .btn-action:disabled { opacity: 0.2; cursor: not-allowed; border-color: rgba(255,255,255,0.1); color: white; }
+
+    .toggle-link { 
+      margin-top: 1.5rem; 
+      font-size: 0.85rem; 
+      color: rgba(255, 255, 255, 0.4); 
+      cursor: pointer; 
+      display: block; 
+      transition: 0.3s;
+    }
+    .toggle-link span { color: var(--brand-blue); font-weight: 700; }
+    .toggle-link:hover { color: #fff; }
+  </style>
+</head>
+<body>
+
+<div class="login-card">
+  <h2 id="formTitle">Create Account</h2>
+  
+  <div id="signupOnlyFields">
+    <div class="input-group"><input type="text" id="firstName" placeholder="First Name"></div>
+    <div class="input-group"><input type="email" id="email" placeholder="Email Address"></div>
+  </div>
+
+  <div class="input-group"><input type="text" id="username" placeholder="Username"></div>
+  
+  <div class="input-group">
+    <input type="password" id="password" placeholder="Password">
+    <span class="toggle-pw" onclick="toggleVis('password')">SHOW</span>
+  </div>
+
+  <div class="input-group" id="confirmGroup">
+    <input type="password" id="confirmPassword" placeholder="Confirm Password">
+    <span class="toggle-pw" onclick="toggleVis('confirmPassword')">SHOW</span>
+  </div>
+  
+  <div id="legalSection">
+    <div class="legal-box">
+        <strong>TERMS & COMPLIANCE (UAE PDPL)</strong><br>
+        1. Privacy: All data is stored locally in your browser.<br>
+        2. Security: We use secure session-based authentication.<br>
+        3. Usage: This platform is for educational and study purposes only.
+    </div>
+    <label class="checkbox-row"><input type="checkbox" id="legalCheck" onchange="validate()"> I agree to the terms</label>
+  </div>
+
+  <button class="btn-action" id="mainBtn" onclick="handleSubmit()" disabled>Sign Up</button>
+  <a class="toggle-link" onclick="toggleForm()">Already have an account? <span>Login</span></a>
+</div>
+
+<script>
+  let isLogin = false;
+  const card = document.querySelector('.login-card');
+
+  function toggleVis(id) {
+    const el = document.getElementById(id);
+    el.type = el.type === "password" ? "text" : "password";
+    event.target.innerText = el.type === "password" ? "SHOW" : "HIDE";
+  }
+
+  function toggleForm() {
+    isLogin = !isLogin;
+    document.getElementById('formTitle').innerText = isLogin ? 'Login' : 'Create Account';
+    document.getElementById('mainBtn').innerText = isLogin ? 'Login' : 'Sign Up';
+    document.getElementById('signupOnlyFields').style.display = isLogin ? 'none' : 'block';
+    document.getElementById('confirmGroup').style.display = isLogin ? 'none' : 'block';
+    document.getElementById('legalSection').style.display = isLogin ? 'none' : 'block';
+    document.querySelector('.toggle-link').innerHTML = isLogin ? "New here? <span>Sign Up</span>" : "Already have an account? <span>Login</span>";
+    validate();
+  }
+
+  function validate() {
+    const user = document.getElementById('username').value.trim();
+    const fName = document.getElementById('firstName').value.trim();
+    const pass = document.getElementById('password').value;
+    const confirm = document.getElementById('confirmPassword').value;
+    const email = document.getElementById('email').value.trim();
+    const legal = document.getElementById('legalCheck').checked;
+    const btn = document.getElementById('mainBtn');
+    
+    if (isLogin) {
+      btn.disabled = !(user && pass);
+    } else {
+      btn.disabled = !(user && fName && email && pass && confirm && legal);
+    }
+  }
+
+  document.querySelectorAll('input').forEach(i => i.addEventListener('input', validate));
+
+  function triggerError(msg) {
+    alert(msg);
+    card.classList.add('shake');
+    setTimeout(() => card.classList.remove('shake'), 400);
+  }
+
+  function handleSubmit() {
+    const user = document.getElementById('username').value.trim();
+    const fName = document.getElementById('firstName').value.trim();
+    const email = document.getElementById('email').value.trim().toLowerCase();
+    const pass = document.getElementById('password').value;
+    const confirm = document.getElementById('confirmPassword').value;
+
+    if (!isLogin) {
+      if (pass !== confirm) return triggerError("Passwords do not match.");
+      if (!email.includes('@')) return triggerError("Please enter a valid email address.");
+      if (localStorage.getItem(`pw_${user}`)) return triggerError("This username is already taken.");
+      
+      let emailExists = false;
+      for (let i = 0; i < localStorage.length; i++) {
+        const key = localStorage.key(i);
+        if (key.startsWith('profile_')) {
+          const p = JSON.parse(localStorage.getItem(key));
+          if (p.email === email) { emailExists = true; break; }
+        }
+      }
+      if (emailExists) return triggerError("This email is already registered.");
+
+      localStorage.setItem(`pw_${user}`, pass);
+      localStorage.setItem(`profile_${user}`, JSON.stringify({ firstName: fName, email: email }));
+    } else {
+      if (localStorage.getItem(`pw_${user}`) !== pass) return triggerError("Invalid username or password.");
+    }
+    
+    localStorage.setItem('studyEngine_activeUser', user);
+    localStorage.setItem(`lastLogin_${user}`, new Date().toLocaleString());
+    window.location.href = 'tools.html';
+  }
+
+  if (localStorage.getItem('studyEngine_activeUser')) window.location.href = 'tools.html';
+</script>
+</body>
+</html>

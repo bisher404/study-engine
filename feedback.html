@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Feedback | StudyEngine</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root { 
+      --brand-blue: #00d2ff; 
+      --deep-navy: #000a14;
+      --electric-blue: #0072ff;
+      --danger: #ff4b2b; 
+      --accent-grad: linear-gradient(135deg, #000810 0%, #001226 50%, #001a33 100%);
+      --glass-bg: rgba(255, 255, 255, 0.02); 
+      --glass-border: rgba(0, 210, 255, 0.1);
+      --hover-glow: rgba(0, 210, 255, 0.2);
+    }
+
+    body { 
+      font-family: 'Montserrat', sans-serif; 
+      margin: 0; 
+      background: fixed var(--accent-grad);
+      color: white; 
+      display: flex; 
+      flex-direction: column; 
+      min-height: 100vh; 
+      overflow-x: hidden;
+    }
+
+    /* Vibrant Blue Glows */
+    body::before {
+      content: ""; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      background: 
+        radial-gradient(circle at 15% 15%, rgba(0, 210, 255, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 85% 85%, rgba(0, 114, 255, 0.08) 0%, transparent 40%);
+      z-index: -1;
+    }
+
+    /* GLASS HEADER */
+    header { 
+      height: 85px; 
+      background: var(--glass-bg);
+      backdrop-filter: blur(25px); 
+      -webkit-backdrop-filter: blur(25px);
+      padding: 0 40px; 
+      display: flex; 
+      align-items: center; 
+      border-bottom: 1px solid var(--glass-border); 
+      box-sizing: border-box;
+      gap: 20px;
+      z-index: 1000;
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+    }
+
+    .logo-container { display: flex; align-items: center; filter: drop-shadow(0 0 8px rgba(0, 210, 255, 0.4)); }
+    .nav-links { display: flex; gap: 10px; margin-left: 20px; }
+    .nav-btn {
+      color: rgba(255, 255, 255, 0.5); text-decoration: none; font-weight: 700;
+      font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px;
+      padding: 10px 16px; border-radius: 12px; transition: 0.3s;
+    }
+    .nav-btn:hover, .nav-btn.active { color: var(--brand-blue); background: rgba(0, 210, 255, 0.05); }
+
+    /* USER PROFILE & DROPDOWN */
+    .user-profile { position: relative; margin-left: auto; }
+    .profile-trigger { 
+      width: 45px; height: 45px; border-radius: 50%; 
+      overflow: hidden; cursor: pointer; border: 1px solid var(--glass-border); 
+      display: flex; align-items: center; justify-content: center; 
+      background: rgba(0, 0, 0, 0.3); transition: 0.3s;
+    }
+    .profile-trigger:hover { border-color: var(--brand-blue); box-shadow: 0 0 15px var(--hover-glow); }
+    .profile-img { width: 100%; height: 100%; object-fit: cover; }
+    
+    .profile-dropdown { 
+      position: absolute; top: 60px; right: 0; 
+      background: rgba(0, 10, 20, 0.9); 
+      border: 1px solid var(--glass-border); 
+      backdrop-filter: blur(25px); 
+      -webkit-backdrop-filter: blur(25px);
+      border-radius: 24px; width: 220px; padding: 18px; 
+      display: none; z-index: 2000; 
+      box-shadow: 0 20px 50px rgba(0,0,0,0.6), inset 0 0 15px rgba(255,255,255,0.02);
+    }
+    .dropdown-btn { 
+      width: 100%; padding: 12px; border: none; border-radius: 12px; 
+      font-weight: 700; cursor: pointer; margin-top: 8px; font-family: inherit; font-size: 0.75rem;
+      transition: 0.2s ease;
+    }
+    .logout-btn { background: rgba(255,255,255,0.05); color: white; border: 1px solid var(--glass-border); }
+    .logout-btn:hover { background: var(--brand-blue); color: #000; }
+    .delete-btn { background: transparent; color: var(--danger); border: 1px solid var(--danger); margin-top: 15px; }
+    .delete-btn:hover { background: var(--danger); color: white; }
+
+    /* CONTAINER & CARDS */
+    .container { max-width: 650px; margin: 60px auto; padding: 0 20px; width: 100%; box-sizing: border-box; }
+    h1 { font-size: 2.8rem; margin-bottom: 5px; font-weight: 700; background: linear-gradient(to right, #fff, var(--brand-blue)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-shadow: 0 0 20px rgba(0, 210, 255, 0.2); }
+    
+    .feedback-card { 
+      background: var(--glass-bg); 
+      padding: 45px; 
+      border-radius: 32px; 
+      border: 1px solid var(--glass-border); 
+      backdrop-filter: blur(25px); 
+      -webkit-backdrop-filter: blur(25px);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+      margin-top: 30px;
+    }
+
+    .input-group { margin-bottom: 25px; text-align: left; }
+    label { display: block; margin-bottom: 10px; font-size: 0.75rem; color: var(--brand-blue); font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; opacity: 0.8; }
+    
+    input, select, textarea { 
+      width: 100%; padding: 16px; border-radius: 16px; border: 1px solid var(--glass-border); 
+      background: rgba(0, 0, 0, 0.4); color: white; outline: none; font-family: inherit; box-sizing: border-box;
+      transition: 0.3s;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--brand-blue); box-shadow: 0 0 15px var(--hover-glow); }
+    
+    textarea { resize: none; height: 150px; }
+
+    /* STYLIZED SELECT MENU */
+    select {
+      appearance: none;
+      -webkit-appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%2300d2ff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 16px center;
+      background-size: 18px;
+      cursor: pointer;
+    }
+    select option { background: #000a14; color: white; padding: 10px; }
+    
+    .submit-btn { 
+      width: 100%; padding: 18px; background: rgba(0, 210, 255, 0.05); border: 1px solid var(--brand-blue); 
+      border-radius: 16px; color: var(--brand-blue); font-weight: 700; cursor: pointer; 
+      text-transform: uppercase; letter-spacing: 2px; transition: 0.3s; font-family: inherit;
+    }
+    .submit-btn:hover { background: var(--brand-blue); color: #000; transform: translateY(-3px); box-shadow: 0 10px 30px var(--hover-glow); }
+
+    #adminBtn img { transition: 0.3s; }
+    #adminBtn:hover img { transform: rotate(15deg) scale(1.1); filter: drop-shadow(0 0 10px var(--brand-blue)); }
+
+    /* MODALS */
+    .modal-overlay { position: fixed; top:0; left:0; width:100%; height:100%; background: rgba(0,5,10,0.9); display: none; justify-content: center; align-items: center; z-index: 3000; backdrop-filter: blur(10px); }
+    .modal-card { background: rgba(0, 15, 30, 0.95); padding: 40px; border-radius: 30px; width: 90%; max-width: 420px; text-align: center; border: 1px solid var(--danger); box-shadow: 0 0 30px rgba(255, 75, 43, 0.2); }
+    .modal-card input { width: 100%; padding: 15px; margin: 25px 0; border-radius: 12px; border: 1px solid var(--glass-border); background: rgba(0,0,0,0.5); color: white; outline: none; font-family: inherit; box-sizing: border-box; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo-container"><img src="Logo1.png" alt="Logo" style="height:50px;"></div>
+    <nav class="nav-links">
+      <a href="tools.html" class="nav-btn">Tools</a>
+      <a href="mission-control.html" class="nav-btn">Missions</a>
+      <a href="feedback.html" class="nav-btn active">Feedback</a>
+    </nav>
+
+    <a href="admin-verify.html" id="adminBtn" style="display:none; margin-left: auto; margin-right: 20px;">
+      <img src="admin.svg" alt="Admin" style="height: 28px; filter: invert(1) opacity(0.6);">
+    </a>
+
+    <div class="user-profile">
+      <div class="profile-trigger" onclick="toggleDropdown()"><img src="profile.png" class="profile-img"></div>
+      <div class="profile-dropdown" id="profileDropdown">
+        <div id="userDisplay" style="text-align:center; font-weight:700; margin-bottom:12px; color: var(--brand-blue); font-size: 0.8rem;">@User</div>
+        <button class="dropdown-btn logout-btn" onclick="logout()">LOGOUT</button>
+        <button class="dropdown-btn delete-btn" onclick="showDeleteModal()">DELETE ACCOUNT</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <h1>Submit Feedback</h1>
+    <p style="color:rgba(255,255,255,0.6); margin-bottom: 30px;">Help us refine the StudyEngine experience.</p>
+    
+    <div class="feedback-card">
+      <form id="feedbackForm">
+        <div class="input-group">
+          <label>Your Name</label>
+          <input type="text" id="fbName" required>
+        </div>
+        
+        <div class="input-group">
+          <label>Email Address</label>
+          <input type="email" id="fbEmail" required>
+        </div>
+        
+        <div class="input-group">
+          <label>Feedback Type</label>
+          <select id="fbType">
+            <option value="Bug Report">Bug Report</option>
+            <option value="Feature Request">Feature Request</option>
+            <option value="UI/UX Improvement">UI/UX Improvement</option>
+            <option value="General Praise">General Praise</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        
+        <div class="input-group">
+          <label>Your Message</label>
+          <textarea id="fbMessage" placeholder="Tell us what's on your mind..." required></textarea>
+        </div>
+        
+        <button type="submit" class="submit-btn">Send Feedback</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="deleteModal">
+    <div class="modal-card">
+      <h3 style="color:var(--danger);">Authorize Wipe</h3>
+      <input type="password" id="delPw" placeholder="Verify Security Password">
+      <div style="display:flex; gap:10px;">
+        <button class="dropdown-btn logout-btn" onclick="hideDeleteModal()">ABORT</button>
+        <button class="dropdown-btn" style="background:var(--danger); color:white; border:none;" onclick="confirmDelete()">CONFIRM WIPE</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const user = localStorage.getItem('studyEngine_activeUser');
+    if (!user) window.location.href = 'index.html';
+
+    if (user === "Bisher404") {
+        document.getElementById('adminBtn').style.display = 'block';
+    }
+
+    const profileRaw = localStorage.getItem(`profile_${user}`);
+    const profile = JSON.parse(profileRaw || '{}');
+    
+    document.getElementById('userDisplay').innerText = `@${user}`;
+    document.getElementById('fbName').value = profile.firstName || user;
+    document.getElementById('fbEmail').value = profile.email || "";
+
+    function toggleDropdown() {
+      const d = document.getElementById('profileDropdown');
+      d.style.display = (d.style.display === 'block') ? 'none' : 'block';
+    }
+
+    function logout() { localStorage.removeItem('studyEngine_activeUser'); window.location.href = 'index.html'; }
+    function showDeleteModal() { document.getElementById('deleteModal').style.display = 'flex'; }
+    function hideDeleteModal() { document.getElementById('deleteModal').style.display = 'none'; }
+    
+    function confirmDelete() {
+        const enteredPw = document.getElementById('delPw').value;
+        const actualPw = localStorage.getItem(`pw_${user}`);
+        if (enteredPw === actualPw) {
+            localStorage.removeItem(`pw_${user}`);
+            localStorage.removeItem(`profile_${user}`);
+            localStorage.removeItem('studyEngine_activeUser');
+            alert("Account data purged.");
+            window.location.href = 'index.html';
+        } else { alert("Security verification failed."); }
+    }
+
+    document.getElementById('feedbackForm').onsubmit = function(e) {
+      e.preventDefault();
+      
+      const feedbackData = {
+        user: user,
+        name: document.getElementById('fbName').value,
+        email: document.getElementById('fbEmail').value,
+        type: document.getElementById('fbType').value,
+        message: document.getElementById('fbMessage').value,
+        date: new Date().toLocaleString()
+      };
+
+      let history = JSON.parse(localStorage.getItem('studyEngine_feedback') || '[]');
+      history.push(feedbackData);
+      localStorage.setItem('studyEngine_feedback', JSON.stringify(history));
+
+      alert("Thank you! Your feedback has been recorded.");
+      window.location.href = 'tools.html';
+    };
+  </script>
+</body>
+</html>
